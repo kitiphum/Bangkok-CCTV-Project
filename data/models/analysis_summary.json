@@ -1,0 +1,307 @@
+{
+  "generated_at": "2026-12-08T21:23:15",
+  "mode": "real",
+  "is_simulated_traffic": false,
+  "external_data_provenance": {
+    "weather": "live",
+    "air_quality": "live",
+    "osm_pois": "live",
+    "districts": "live"
+  },
+  "synthetic_external_sources": [],
+  "period": {
+    "start": "2026-08-25T06:00:00",
+    "end": "2026-08-31T21:01:19"
+  },
+  "total_cameras": 100,
+  "total_structured_records": 60799,
+  "total_raw_images_audited": 61319,
+  "total_retained_images": 60799,
+  "retained_rate_pct": 99.15,
+  "quality_status_counts": {
+    "VALID_CLEAR": 60481,
+    "DROPPED_DARK_OR_BLANK": 504,
+    "FLAGGED_WET_REFLECTION": 253,
+    "FLAGGED_LOW_LIGHT": 62,
+    "DROPPED_BLURRY": 16,
+    "FLAGGED_HIGH_GLARE": 3
+  },
+  "pipeline_info": {
+    "camera_key_strategy": "parent_folder (matched 100% of files)",
+    "n_image_files": 61319,
+    "timestamp_from_file_mtime_pct": 0.0,
+    "train_cutoff": "2026-08-30T15:40:43.400000",
+    "median_obs_gap_min": 10.0
+  },
+  "hypothesis_tests": {
+    "alpha": 0.05,
+    "bonferroni_alpha_4_tests": 0.0125,
+    "rain_congestion": {
+      "n_rain_hours": 31,
+      "n_dry_hours": 81,
+      "naive": {
+        "dry_mean": 37.41,
+        "rain_mean": 42.92,
+        "lift_pct": 14.72,
+        "note": "row-level, not adjusted for hour of day (confounded; shown for comparison only)"
+      },
+      "status": "ok",
+      "adjusted": {
+        "diff": -1.81,
+        "ci95": [
+          -4.3,
+          0.679
+        ],
+        "t_stat": -1.464,
+        "p_value": 0.15,
+        "cohens_d": -0.324,
+        "lift_pct": -4.84
+      }
+    },
+    "rain_motorcycle_share": {
+      "n_rain_hours": 31,
+      "n_dry_hours": 81,
+      "naive": {
+        "dry_mean": 4.43,
+        "rain_mean": 3.98,
+        "lift_pct": -10.08,
+        "note": "row-level, not adjusted for hour of day (confounded; shown for comparison only)"
+      },
+      "status": "ok",
+      "adjusted": {
+        "diff": -0.32,
+        "ci95": [
+          -0.901,
+          0.261
+        ],
+        "t_stat": -1.105,
+        "p_value": 0.2742,
+        "cohens_d": -0.237,
+        "lift_pct": -7.23
+      }
+    },
+    "lighting_confidence": {
+      "status": "ok",
+      "n_cameras": 99,
+      "day_mean": 0.469,
+      "night_mean": 0.431,
+      "diff": 0.038,
+      "t_stat": 7.895,
+      "p_value": 4.242e-12
+    },
+    "traffic_pm25_lag": {
+      "status": "ok",
+      "lags": {
+        "-3": {
+          "r_raw": -0.172,
+          "p_raw": 0.06937,
+          "n_hours": 112,
+          "r_deseason": 0.209,
+          "p_deseason": 0.02692
+        },
+        "-2": {
+          "r_raw": -0.24,
+          "p_raw": 0.01092,
+          "n_hours": 112,
+          "r_deseason": 0.089,
+          "p_deseason": 0.3511
+        },
+        "-1": {
+          "r_raw": -0.236,
+          "p_raw": 0.01229,
+          "n_hours": 112,
+          "r_deseason": 0.028,
+          "p_deseason": 0.772
+        },
+        "0": {
+          "r_raw": -0.164,
+          "p_raw": 0.08354,
+          "n_hours": 112,
+          "r_deseason": 0.018,
+          "p_deseason": 0.8488
+        },
+        "1": {
+          "r_raw": -0.034,
+          "p_raw": 0.7208,
+          "n_hours": 112,
+          "r_deseason": -0.039,
+          "p_deseason": 0.6811
+        },
+        "2": {
+          "r_raw": 0.151,
+          "p_raw": 0.1112,
+          "n_hours": 112,
+          "r_deseason": 0.007,
+          "p_deseason": 0.9444
+        },
+        "3": {
+          "r_raw": 0.25,
+          "p_raw": 0.008122,
+          "n_hours": 111,
+          "r_deseason": 0.025,
+          "p_deseason": 0.7944
+        },
+        "4": {
+          "r_raw": 0.31,
+          "p_raw": 0.0009667,
+          "n_hours": 110,
+          "r_deseason": 0.068,
+          "p_deseason": 0.4832
+        },
+        "5": {
+          "r_raw": 0.344,
+          "p_raw": 0.0002505,
+          "n_hours": 109,
+          "r_deseason": 0.075,
+          "p_deseason": 0.4361
+        },
+        "6": {
+          "r_raw": 0.36,
+          "p_raw": 0.0001291,
+          "n_hours": 108,
+          "r_deseason": 0.12,
+          "p_deseason": 0.2153
+        }
+      },
+      "best_lag_h": 6,
+      "best_r_raw": 0.36,
+      "best_p_raw": 0.0001291,
+      "r_deseason_at_best_lag": 0.12,
+      "p_deseason_at_best_lag": 0.2153,
+      "note": "raw r is dominated by the shared daily cycle and hourly values are autocorrelated, so raw p-values are optimistic; the deseasonalised r is the stricter evidence. PM2.5 is one city-wide series."
+    }
+  },
+  "clustering": {
+    "silhouette_by_k": {
+      "k=2": 0.2239,
+      "k=3": 0.1813,
+      "k=4": 0.2234,
+      "k=5": 0.2063,
+      "k=6": 0.2231
+    },
+    "chosen_k": 4,
+    "selection_rule": "highest silhouette among k=3..6 (k=2 is reported but too coarse to act on)",
+    "features": [
+      "mean_congestion",
+      "peak_pce",
+      "motorcycle_share",
+      "truck_share",
+      "bus_share",
+      "night_ratio",
+      "am_pm_log_ratio"
+    ],
+    "cluster_sizes": {
+      "High-volume corridors": 51,
+      "Free-flowing roads": 23,
+      "Motorcycle-heavy streets": 16,
+      "Night-active roads": 10
+    }
+  },
+  "forecasting": {
+    "status": "ok",
+    "n_train": 48026,
+    "n_test": 12058,
+    "train_period_end": "2026-08-30T15:40:43",
+    "test_period_start": "2026-08-30T15:40:44",
+    "baselines": {
+      "persistence": {
+        "MAE": 23.032,
+        "RMSE": 31.786,
+        "R2": -0.0691
+      },
+      "seasonal_profile": {
+        "MAE": 20.206,
+        "RMSE": 26.724,
+        "R2": 0.2443
+      }
+    },
+    "models": {
+      "random_forest": {
+        "MAE": 20.139,
+        "RMSE": 25.477,
+        "R2": 0.3132
+      },
+      "hist_gradient_boosting": {
+        "MAE": 20.071,
+        "RMSE": 25.369,
+        "R2": 0.319
+      }
+    },
+    "best_model": "hist_gradient_boosting",
+    "best_baseline": "seasonal_profile",
+    "mae_improvement_vs_best_baseline_pct": 0.67,
+    "feature_importance_random_forest": {
+      "expected_congestion": 0.7212,
+      "rolling_3step_congestion": 0.0745,
+      "prev_congestion": 0.0468,
+      "obs_gap_min": 0.023,
+      "nearest_transit_km": 0.0225,
+      "dist_to_center_km": 0.0204,
+      "temperature_2m": 0.0167,
+      "relative_humidity_2m": 0.0144,
+      "hour_cos": 0.0125,
+      "rain": 0.0118,
+      "district_population": 0.0115,
+      "hour_sin": 0.009,
+      "dow_sin": 0.0081,
+      "dow_cos": 0.0051,
+      "is_rush_hour": 0.0015,
+      "is_weekend": 0.0009
+    },
+    "features": [
+      "hour_sin",
+      "hour_cos",
+      "dow_sin",
+      "dow_cos",
+      "is_weekend",
+      "is_rush_hour",
+      "rain",
+      "temperature_2m",
+      "relative_humidity_2m",
+      "nearest_transit_km",
+      "dist_to_center_km",
+      "district_population",
+      "expected_congestion",
+      "prev_congestion",
+      "rolling_3step_congestion",
+      "obs_gap_min"
+    ]
+  },
+  "anomalies": {
+    "total": 1216,
+    "busier_than_usual": 664,
+    "contamination_setting": 0.02
+  },
+  "detection_validation": {
+    "status": "ok",
+    "n_frames": 5,
+    "per_class": {
+      "car": {
+        "MAE": 2.0,
+        "bias": 0.8,
+        "manual_mean": 2.2
+      },
+      "motorcycle": {
+        "MAE": 0.6,
+        "bias": -0.6,
+        "manual_mean": 0.6
+      },
+      "bus": {
+        "MAE": 0.0,
+        "bias": 0.0,
+        "manual_mean": 1.0
+      },
+      "truck": {
+        "MAE": 0.2,
+        "bias": 0.2,
+        "manual_mean": 0.2
+      }
+    },
+    "pce": {
+      "MAE": 1.5,
+      "bias": 1.1,
+      "manual_mean": 5.4,
+      "pearson_r": 0.998
+    }
+  }
+}
